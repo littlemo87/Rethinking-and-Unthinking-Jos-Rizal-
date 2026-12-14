@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Rethinking and Unthinking José Rizal — Social Science 100</title>
+
+  <!-- Classic University Press & Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Libre Baskerville"', 'Georgia', 'serif'],
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ===================================================================== */
+    /* THEME TOKENS: PAPER (LIGHT) & NOCTURNE (DARK)                         */
+    /* ===================================================================== */
+    :root[data-theme="paper"] {
+      --bg-primary: #F6F3EC;
+      --bg-secondary: #EDE8DC;
+      --ink-primary: #1A1816;
+      --ink-secondary: #4A453E;
+      --ink-muted: #6E675E;
+      --accent: #7C2323;
+      --rule-color: rgba(26, 24, 22, 0.16);
+      --rule-strong: rgba(26, 24, 22, 0.32);
+      --portrait-opacity: 0.22;
+      --portrait-filter: grayscale(25%) contrast(106%) sepia(14%);
+      --masthead-bg: rgba(246, 243, 236, 0.94);
+    }
+
+    :root[data-theme="nocturne"] {
+      --bg-primary: #11100E;
+      --bg-secondary: #191714;
+      --ink-primary: #EAE5DC;
+      --ink-secondary: #C4BEB3;
+      --ink-muted: #938C80;
+      --accent: #C85A53;
+      --rule-color: rgba(234, 229, 220, 0.14);
+      --rule-strong: rgba(234, 229, 220, 0.28);
+      --portrait-opacity: 0.28;
+      --portrait-filter: grayscale(35%) contrast(112%) brightness(92%);
+      --masthead-bg: rgba(17, 16, 14, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--ink-primary);
+      font-family: "Newsreader", Georgia, serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Typography Utility Classes */
+    .font-editorial-display {
+      font-family: "Libre Baskerville", Georgia, serif;
+    }
+
+    .font-editorial-body {
+      font-family: "Newsreader", Georgia, serif;
+    }
+
+    .font-editorial-meta {
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    .ink-primary { color: var(--ink-primary); }
+    .ink-secondary { color: var(--ink-secondary); }
+    .ink-muted { color: var(--ink-muted); }
+    .ink-accent { color: var(--accent); }
+    .bg-paper-primary { background-color: var(--bg-primary); }
+    .bg-paper-secondary { background-color: var(--bg-secondary); }
+
+    .hairline-t { border-top: 1px solid var(--rule-color); }
+    .hairline-b { border-bottom: 1px solid var(--rule-color); }
+    .hairline-y {
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    /* Single Fixed Follow-Along Masthead */
+    .masthead {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 45;
+      background-color: var(--masthead-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule-color);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    /* Section Navigation Links & Scroll-Spy Indicator */
+    .section-nav-link {
+      position: relative;
+      color: var(--ink-muted);
+      padding-top: 0.45rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .section-nav-link:hover {
+      color: var(--ink-primary);
+    }
+
+    .section-nav-link.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Pre-Entrance Editorial Curtain */
+    .prelude-curtain {
+      background-color: var(--bg-primary);
+      color: var(--ink-primary);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease, background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .prelude-curtain.is-dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .prelude-step {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .prelude-step.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .continue-link-btn {
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--rule-strong);
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+      transition: color 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .continue-link-btn:hover,
+    .continue-link-btn:focus-visible {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      outline: none;
+    }
+
+    /* Atmospheric Frontispiece Portrait Dissolution */
+    .frontispiece-portrait {
+      opacity: 0.11;
+      filter: var(--portrait-filter);
+      transition: opacity 0.45s ease, filter 0.45s ease;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 26%, #000 58%, transparent 98%),
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 26%, #000 58%, transparent 98%),
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    @media (min-width: 768px) {
+      .frontispiece-portrait {
+        opacity: var(--portrait-opacity);
+      }
+    }
+
+    /* Full Uncropped Archival Plate */
+    .archival-plate-img {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      height: auto;
+      object-fit: contain;
+      border: 1px solid var(--rule-color);
+      transition: opacity 0.25s ease, border-color 0.25s ease;
+    }
+
+    @media (min-width: 1024px) {
+      .archival-plate-img {
+        max-height: none;
+      }
+    }
+
+    .archival-figure:hover .archival-plate-img {
+      opacity: 0.9;
+      border-color: var(--accent);
+    }
+
+    /* Lower-Left Archival Video Dock */
+    .video-dock {
+      background-color: var(--masthead-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--rule-strong);
+      transition: background-color 0.35s ease, border-color 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    /* Smooth Editorial Cross-Fade */
+    .editorial-fade {
+      animation: editorialFade 0.3s ease forwards;
+    }
+
+    @keyframes editorialFade {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hanging Indent for APA 7th Citations */
+    .apa-citation {
+      padding-left: 1.25rem;
+      text-indent: -1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .apa-citation {
+        padding-left: 2rem;
+        text-indent: -2rem;
+      }
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: #F6F3EC;
+    }
+  </style>
+</head>
+<body class="overflow-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- PRE-ENTRANCE TEXT SEQUENCE CURTAIN                                    -->
+  <!-- ===================================================================== -->
+  <div
+    id="editorial-prelude"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Opening typographic sequence"
+    class="prelude-curtain fixed inset-0 z-50 min-h-[100dvh] flex items-center justify-center px-5 sm:px-10 py-8"
+  >
+    <div class="max-w-2xl w-full space-y-5 sm:space-y-6">
+      <p
+        id="prelude-line-1"
+        class="prelude-step font-editorial-meta text-xs uppercase tracking-[0.2em] ink-accent"
+      >
+        Late 1800s.
+      </p>
+
+      <p
+        id="prelude-line-2"
+        class="prelude-step font-editorial-body text-lg sm:text-2xl leading-[1.55] ink-secondary"
+      >
+        A history reclaimed—and a hierarchy inherited.
+      </p>
+
+      <h2
+        id="prelude-line-3"
+        class="prelude-step font-editorial-display text-2xl sm:text-5xl font-bold leading-[1.2] tracking-[-0.02em] ink-primary pt-1"
+      >
+        Rethinking and Unthinking José Rizal
+      </h2>
+
+      <div id="prelude-continue-wrap" class="prelude-step pt-5 sm:pt-6 flex flex-wrap items-center justify-between gap-4 hairline-t">
+        <span class="font-editorial-meta text-[11px] uppercase tracking-[0.14em] ink-muted">
+          Social Science 100
+        </span>
+
+        <button
+          id="continue-monograph-btn"
+          type="button"
+          onclick="dismissPrelude()"
+          class="continue-link-btn font-editorial-meta text-xs uppercase tracking-[0.14em] cursor-pointer min-h-[44px] inline-flex items-center"
+        >
+          Continue to monograph &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SINGLE FIXED FOLLOW-ALONG MASTHEAD BAR                                -->
+  <!-- ===================================================================== -->
+  <header id="site-masthead" class="masthead">
+    <div class="max-w-5xl mx-auto px-4 sm:px-10">
+      <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-x-6">
+
+        <!-- Title Link (Top Left) -->
+        <div class="py-2.5 md:py-3.5 shrink-0">
+          <a
+            href="#monograph-frontispiece"
+            onclick="playArchivalSound('page')"
+            class="font-editorial-meta text-[11px] uppercase tracking-[0.16em] ink-primary hover:ink-accent transition-colors inline-flex items-center min-h-[36px]"
+          >
+            Soc Sci 100
+          </a>
+        </div>
+
+        <!-- Audio & Theme Controls (Top Right on Mobile; Far Right on Desktop) -->
+        <div class="py-2.5 md:py-3.5 flex items-center gap-2 shrink-0 md:order-3">
+          <!-- Icon-Only Background Audio Toggle Button -->
+          <button
+            id="audio-toggle"
+            type="button"
+            onclick="toggleBackgroundAudio()"
+            aria-label="Toggle background music"
+            aria-pressed="false"
+            title="Toggle background music"
+            class="w-9 h-9 flex items-center justify-center border ink-primary hover:ink-accent transition-colors shrink-0 cursor-pointer"
+            style="border-color: var(--rule-strong);"
+          >
+            <!-- Sound On Icon -->
+            <svg
+              id="icon-sound-on"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="w-4 h-4 hidden"
+              aria-hidden="true"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+
+            <!-- Sound Muted Icon -->
+            <svg
+              id="icon-sound-off"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="w-4 h-4"
+              aria-hidden="true"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <!-- Icon-Only Light / Dark Theme Toggle Button -->
+          <button
+            id="theme-toggle"
+            type="button"
+            onclick="toggleTheme()"
+            aria-label="Toggle light and dark theme"
+            title="Toggle theme"
+            class="w-9 h-9 flex items-center justify-center border ink-primary hover:ink-accent transition-colors shrink-0 cursor-pointer"
+            style="border-color: var(--rule-strong);"
+          >
+            <!-- Moon Icon (shown in Paper light mode) -->
+            <svg
+              id="icon-moon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="w-4 h-4"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+
+            <!-- Sun Icon (shown in Nocturne dark mode) -->
+            <svg
+              id="icon-sun"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="w-4 h-4 hidden"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Section Navigation (Second Row on Mobile, Upper-Right Inline on Desktop) -->
+        <nav
+          aria-label="Essay sections"
+          class="w-full md:w-auto md:ml-auto md:order-2 hairline-t md:border-t-0 py-1.5 md:py-0 flex items-center justify-between md:justify-end gap-3 sm:gap-6"
+        >
+          <a
+            href="#rethinking-history"
+            data-section-link="rethinking-history"
+            class="section-nav-link font-editorial-meta text-[11px] sm:text-xs tracking-wide whitespace-nowrap inline-flex items-center min-h-[36px]"
+          >
+            Rethinking History
+          </a>
+          <a
+            href="#racial-hierarchy"
+            data-section-link="racial-hierarchy"
+            class="section-nav-link font-editorial-meta text-[11px] sm:text-xs tracking-wide whitespace-nowrap inline-flex items-center min-h-[36px]"
+          >
+            Racial Hierarchy
+          </a>
+          <a
+            href="#social-sciences"
+            data-section-link="social-sciences"
+            class="section-nav-link font-editorial-meta text-[11px] sm:text-xs tracking-wide whitespace-nowrap inline-flex items-center min-h-[36px]"
+          >
+            Social Sciences
+          </a>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic Spacer matching fixed masthead height -->
+  <div id="masthead-spacer" aria-hidden="true" class="h-[92px] md:h-[65px]"></div>
+
+  <!-- ===================================================================== -->
+  <!-- ASYMMETRIC EDITORIAL FRONTISPIECE (HEADER)                            -->
+  <!-- ===================================================================== -->
+  <section id="monograph-frontispiece" aria-labelledby="monograph-title" class="relative overflow-hidden hairline-b scroll-mt-28 md:scroll-mt-20">
+    <!-- Right Half: Low-Opacity Transparent Full-Length 1890 Rizal Portrait -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-[68%] sm:w-[58%] md:w-[54%] lg:w-[50%] flex items-center justify-end">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Jose_Rizal_full.jpg"
+        alt=""
+        referrerpolicy="no-referrer"
+        onerror="handlePlateFallback(this, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5WFgQ-4lr5dkq67ADjH9aFg7PBF4BPXeDXOyHmlnXb6EfD6cKCDEpThJk&s=10')"
+        class="frontispiece-portrait h-[88%] sm:h-[92%] w-auto max-w-none object-contain object-right select-none"
+      />
+    </div>
+
+    <!-- Left Foreground: Pure Unboxed Editorial Typography -->
+    <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-10 py-14 sm:py-24 lg:py-32">
+      <div class="max-w-2xl space-y-6 sm:space-y-8">
+        <p class="font-editorial-meta text-[11px] sm:text-xs uppercase tracking-[0.18em] ink-accent">
+          Social Science 100 &mdash; Exhibition Monograph
+        </p>
+
+        <h1 id="monograph-title" class="font-editorial-display text-[1.95rem] sm:text-5xl lg:text-[3.35rem] font-bold leading-[1.16] tracking-[-0.02em] ink-primary">
+          Rethinking and Unthinking José Rizal
+        </h1>
+
+        <!-- Thesis Statement Framed Solely by Thin Hairline Rules -->
+        <div class="hairline-y py-5 sm:py-6">
+          <p class="font-editorial-body text-[1.08rem] sm:text-[1.32rem] leading-[1.65] ink-primary">
+            José Rizal helps us rethink and unthink the history of the social sciences in the Philippine context by allowing us to critically examine and question the very origins of Filipino nationalism in the late 1800s.
+          </p>
+        </div>
+
+        <div class="pt-1">
+          <button
+            type="button"
+            onclick="openLightbox(0)"
+            class="font-editorial-meta text-[11px] ink-muted hover:ink-accent underline underline-offset-4 transition-colors cursor-pointer min-h-[40px] inline-flex items-center text-left"
+          >
+            Frontispiece: José Rizal, Madrid (c. 1890)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN NARRATIVE FLOW                                                   -->
+  <!-- ===================================================================== -->
+  <main>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: RETHINKING SPANISH COLONIAL HISTORY                      -->
+    <!-- =================================================================== -->
+    <article id="rethinking-history" aria-labelledby="heading-colonial" class="py-14 sm:py-24 lg:py-28 hairline-b scroll-mt-28 md:scroll-mt-20">
+      <div class="max-w-5xl mx-auto px-5 sm:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-14 items-start">
+
+          <!-- Text Column -->
+          <div class="lg:col-span-7 space-y-5 sm:space-y-6 order-1 lg:order-2">
+            <header class="space-y-3 sm:space-y-4">
+              <p class="font-editorial-meta text-[11px] uppercase tracking-[0.16em] ink-accent">
+                Historiographical Reclamation
+              </p>
+              <h2 id="heading-colonial" class="font-editorial-display text-2xl sm:text-4xl font-bold leading-[1.24] ink-primary">
+                Rethinking Spanish Colonial History
+              </h2>
+            </header>
+
+            <div class="space-y-5 font-editorial-body text-[1.06rem] sm:text-[1.18rem] leading-[1.74] ink-primary">
+              <p>
+                Rizal did contribute to rethinking Spanish history by annotating Sucesos de las Islas Filipinas—a 1609 Spanish colonial account he used to dismantle Spanish friar narratives depicting precolonial Filipinos as uncivilized savages—proving that Filipinos then were already thriving in literacy, trade, and governance.
+              </p>
+            </div>
+          </div>
+
+          <!-- Plate Column -->
+          <div class="lg:col-span-5 order-2 lg:order-1">
+            <figure
+              onclick="openLightbox(1)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(1);}"
+              role="button"
+              tabindex="0"
+              aria-label="Inspect full plate: Antonio de Morga, Sucesos de las Islas Filipinas (Mexico, 1609)"
+              class="archival-figure cursor-pointer group max-w-[270px] sm:max-w-[320px] lg:max-w-none"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/2/28/Sucesos_de_las_Islas_Filipinas.jpg"
+                alt="Full title page of Antonio de Morga's Sucesos de las Islas Filipinas, printed in Mexico in 1609"
+                referrerpolicy="no-referrer"
+                onerror="handlePlateFallback(this, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5Ygl5sGYlwxxymRHSBzHbqKcWEpZXvYauuKMxpWuT4sWtL6I81a0w0KPx&s=10')"
+                class="archival-plate-img bg-paper-secondary"
+              />
+              <figcaption class="mt-3 font-editorial-meta text-xs leading-relaxed ink-muted group-hover:ink-primary transition-colors">
+                Antonio de Morga, <span class="italic">Sucesos de las Islas Filipinas</span> (Mexico, 1609). <span class="ink-accent underline underline-offset-4">Tap to inspect plate.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: UNTHINKING EUROCENTRIC IDEAS AND RACIAL HIERARCHY        -->
+    <!-- =================================================================== -->
+    <article id="racial-hierarchy" aria-labelledby="heading-racial" class="py-14 sm:py-24 lg:py-28 bg-paper-secondary hairline-b scroll-mt-28 md:scroll-mt-20">
+      <div class="max-w-5xl mx-auto px-5 sm:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-14 items-start">
+
+          <!-- Text Column -->
+          <div class="lg:col-span-7 space-y-5 sm:space-y-6 order-1">
+            <header class="space-y-3 sm:space-y-4">
+              <p class="font-editorial-meta text-[11px] uppercase tracking-[0.16em] ink-accent">
+                Ethnological Critique
+              </p>
+              <h2 id="heading-racial" class="font-editorial-display text-2xl sm:text-4xl font-bold leading-[1.24] ink-primary">
+                Unthinking Eurocentric Ideas and Racial Hierarchy
+              </h2>
+            </header>
+
+            <div class="space-y-5 font-editorial-body text-[1.06rem] sm:text-[1.18rem] leading-[1.74] ink-primary">
+              <p>
+                At the same time, to further prove to Spain that Filipinos were capable of civilization, Rizal adopted European "racial science," citing the superiority of lowland peoples' ancestors, i.e., the Malays. This supposed superiority hails from the Waves of Migration theory, which depicts earlier waves (Negritos/Aetas) as "backward" while praising the third wave (Malays). This marginalizes highland peoples like Aetas and Cordilleran groups and sidelines Chinese mestizos and Muslim Filipinos, who were crucial in the nation's story.
+              </p>
+            </div>
+          </div>
+
+          <!-- Plate Column -->
+          <div class="lg:col-span-5 order-2">
+            <figure
+              onclick="openLightbox(2)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(2);}"
+              role="button"
+              tabindex="0"
+              aria-label="Inspect full plate: Ferdinand Blumentritt, Versuch einer Ethnographie der Philippinen (Gotha, 1882)"
+              class="archival-figure cursor-pointer group max-w-[270px] sm:max-w-[320px] lg:max-w-none"
+            >
+              <img
+                src="https://api-2.salcedoauctions.com/assets/photos/64116.jpg"
+                alt="Full ethnographic map from Ferdinand Blumentritt's Versuch einer Ethnographie der Philippinen, Gotha, 1882"
+                referrerpolicy="no-referrer"
+                onerror="handlePlateFallback(this, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSG1S15obK6HCxboDsFQLUcOG5aZA5nvXkIROVf7ahXRRShun7tArbKD4Q7&s=10')"
+                class="archival-plate-img bg-paper-primary"
+              />
+              <figcaption class="mt-3 font-editorial-meta text-xs leading-relaxed ink-muted group-hover:ink-primary transition-colors">
+                Ferdinand Blumentritt, <span class="italic">Versuch einer Ethnographie der Philippinen</span> (Gotha, 1882). <span class="ink-accent underline underline-offset-4">Tap to inspect plate.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: AFTERMATH FOR THE HISTORY OF PHILIPPINE SOCIAL SCIENCES  -->
+    <!-- =================================================================== -->
+    <article id="social-sciences" aria-labelledby="heading-aftermath" class="py-14 sm:py-24 lg:py-28 hairline-b scroll-mt-28 md:scroll-mt-20">
+      <div class="max-w-5xl mx-auto px-5 sm:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-14 items-start">
+
+          <!-- Text Column -->
+          <div class="lg:col-span-7 space-y-5 sm:space-y-6 order-1 lg:order-2">
+            <header class="space-y-3 sm:space-y-4">
+              <p class="font-editorial-meta text-[11px] uppercase tracking-[0.16em] ink-accent">
+                Institutional Legacy
+              </p>
+              <h2 id="heading-aftermath" class="font-editorial-display text-2xl sm:text-4xl font-bold leading-[1.24] ink-primary">
+                Aftermath for the History of the Philippine Social Sciences
+              </h2>
+            </header>
+
+            <div class="space-y-5 font-editorial-body text-[1.06rem] sm:text-[1.18rem] leading-[1.74] ink-primary">
+              <p>
+                Having this theory taught in textbooks for generations alongside the canonization of Rizal by colonial Americans and elites as a national icon further embedded European racism into Filipino nationalism, hence the need to rethink Rizal's intellectual legacy. Consequently, this elite standard of hierarchy also became imbued in Philippine history, anthropology, and sociology. Therefore, it challenges us to critically reexamine and rebuild the social sciences from a more inclusive foundation.
+              </p>
+            </div>
+          </div>
+
+          <!-- Plate Column -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24 order-2 lg:order-1">
+            <figure
+              onclick="openLightbox(3)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(3);}"
+              role="button"
+              tabindex="0"
+              aria-label="Inspect full plate: The Rizal Monument at Luneta, Manila, c. 1924"
+              class="archival-figure cursor-pointer group max-w-[270px] sm:max-w-[320px] lg:max-w-none"
+            >
+              <img
+                src="https://www.researchgate.net/publication/374059797/figure/fig4/AS:11431281190256497@1695267503836/The-Rizal-Monument-at-the-Luneta-in-1924-Spectators-mount-themselves-on-the-Rizal.png"
+                alt="Historical photograph of the Rizal Monument at Luneta, Manila, c. 1924, with spectators gathered around the base"
+                referrerpolicy="no-referrer"
+                onerror="handlePlateFallback(this, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqeiMpcrjlBy3RaP11_y9CrC7634dUjLR_t0Zlj6LzDOfTC4sWiB8t1S4&s=10')"
+                class="archival-plate-img bg-paper-secondary"
+              />
+              <figcaption class="mt-3 font-editorial-meta text-xs leading-relaxed ink-muted group-hover:ink-primary transition-colors">
+                The Rizal Monument at Luneta, Manila, c. 1924. <span class="ink-accent underline underline-offset-4">Tap to inspect plate.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- CLOSING BIBLIOGRAPHY & EXHIBITION COLOPHON                            -->
+  <!-- ===================================================================== -->
+  <footer aria-labelledby="heading-references" class="bg-paper-secondary py-14 sm:py-24 pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-10 space-y-12 sm:space-y-16">
+
+      <!-- APA 7th Reference List -->
+      <section class="space-y-6 sm:space-y-8">
+        <div class="space-y-2">
+          <p class="font-editorial-meta text-[11px] uppercase tracking-[0.16em] ink-accent">
+            Scholarly Apparatus
+          </p>
+          <h2 id="heading-references" class="font-editorial-display text-xl sm:text-3xl font-bold ink-primary">
+            References
+          </h2>
+        </div>
+
+        <div class="hairline-t divide-y" style="border-color: var(--rule-color);">
+
+          <!-- Citation 1: Aguilar (2005) -->
+          <div class="py-4 sm:py-5 space-y-3" style="border-color: var(--rule-color);">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-3">
+              <p class="apa-citation font-editorial-body text-[0.98rem] sm:text-[1.08rem] leading-[1.7] ink-primary max-w-3xl">
+                Aguilar, F. V., Jr. (2005). Tracing origins: <span class="italic">Ilustrado</span> nationalism and the racial science of migration waves. <span class="italic">The Journal of Asian Studies</span>, <span class="italic">64</span>(3), 605–637. <a href="https://doi.org/10.1017/S002191180500152X" target="_blank" rel="noopener noreferrer" class="ink-accent underline underline-offset-4 break-all">https://doi.org/10.1017/S002191180500152X</a>
+              </p>
+              <button
+                type="button"
+                onclick="toggleSourceNote('src-note-0', this)"
+                aria-expanded="false"
+                class="font-editorial-meta text-[11px] ink-muted hover:ink-accent underline underline-offset-4 shrink-0 self-start sm:self-baseline cursor-pointer min-h-[36px] inline-flex items-center"
+              >
+                Source note +
+              </button>
+            </div>
+            <p id="src-note-0" class="hidden pl-5 sm:pl-8 font-editorial-body text-sm sm:text-base leading-relaxed ink-secondary max-w-3xl">
+              Anchors our critique of how Rizal and the <span class="italic">ilustrados</span> mobilized 19th-century European ethnology to claim civilizational parity as “Malays,” thereby embedding migration-wave hierarchies that excluded Aetas, Cordillerans, and Chinese mestizos.
+            </p>
+          </div>
+
+          <!-- Citation 2: Ileto (1993) -->
+          <div class="py-4 sm:py-5 space-y-3" style="border-color: var(--rule-color);">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-3">
+              <p class="apa-citation font-editorial-body text-[0.98rem] sm:text-[1.08rem] leading-[1.7] ink-primary max-w-3xl">
+                Ileto, R. C. (1993). The “unfinished revolution” in Philippine political discourse. <span class="italic">Southeast Asian Studies</span>, <span class="italic">31</span>(1), 62–82.
+              </p>
+              <button
+                type="button"
+                onclick="toggleSourceNote('src-note-1', this)"
+                aria-expanded="false"
+                class="font-editorial-meta text-[11px] ink-muted hover:ink-accent underline underline-offset-4 shrink-0 self-start sm:self-baseline cursor-pointer min-h-[36px] inline-flex items-center"
+              >
+                Source note +
+              </button>
+            </div>
+            <p id="src-note-1" class="hidden pl-5 sm:pl-8 font-editorial-body text-sm sm:text-base leading-relaxed ink-secondary max-w-3xl">
+              Illuminates how elite, linear narratives of Philippine history and political modernity marginalized vernacular and non-elite understandings of revolution and social transformation.
+            </p>
+          </div>
+
+          <!-- Citation 3: Mojares (2006) -->
+          <div class="py-4 sm:py-5 space-y-3 hairline-b" style="border-color: var(--rule-color);">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-3">
+              <p class="apa-citation font-editorial-body text-[0.98rem] sm:text-[1.08rem] leading-[1.7] ink-primary max-w-3xl">
+                Mojares, R. B. (2006). The formation of Filipino nationality under U.S. colonial rule. <span class="italic">Philippine Quarterly of Culture and Society</span>, <span class="italic">34</span>(1), 11–32.
+              </p>
+              <button
+                type="button"
+                onclick="toggleSourceNote('src-note-2', this)"
+                aria-expanded="false"
+                class="font-editorial-meta text-[11px] ink-muted hover:ink-accent underline underline-offset-4 shrink-0 self-start sm:self-baseline cursor-pointer min-h-[36px] inline-flex items-center"
+              >
+                Source note +
+              </button>
+            </div>
+            <p id="src-note-2" class="hidden pl-5 sm:pl-8 font-editorial-body text-sm sm:text-base leading-relaxed ink-secondary max-w-3xl">
+              Explains how American colonial institutions and Filipino elites canonized José Rizal as a safe, pacified national symbol—solidifying an elite-defined nationality in textbooks and public memory.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Exhibition Colophon (Group Members Listed Exclusively Here) -->
+      <div class="pt-2 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div class="space-y-1.5">
+          <p class="font-editorial-meta text-[11px] uppercase tracking-[0.16em] ink-muted">
+            Exhibition Colophon &middot; Social Science 100
+          </p>
+          <p class="font-editorial-display text-sm sm:text-base ink-primary">
+            Rethinking and Unthinking José Rizal
+          </p>
+        </div>
+
+        <div class="font-editorial-meta text-xs leading-relaxed ink-secondary sm:text-right">
+          <p>1. Rowald Rafael Saliganan</p>
+          <p>2. Will Terrence Ang</p>
+          <p>3. Likha Alpheus Ardiente</p>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LOWER-LEFT LOCAL VIDEO DOCK (music.mp4)                               -->
+  <!-- ===================================================================== -->
+  <aside
+    id="archival-video-dock"
+    aria-label="Background accompaniment video"
+    class="video-dock fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40 w-[205px] sm:w-[244px] max-w-[calc(100vw-2rem)] shadow-sm"
+  >
+    <div class="px-2.5 py-1.5 flex items-center justify-between gap-2 hairline-b">
+      <span class="font-editorial-meta text-[10px] uppercase tracking-[0.14em] ink-muted truncate">
+        Mi Último Adiós
+      </span>
+      <button
+        type="button"
+        id="video-dock-collapse"
+        onclick="toggleVideoDockCollapse()"
+        aria-label="Minimize or expand video player"
+        aria-expanded="true"
+        class="font-editorial-meta text-[11px] ink-muted hover:ink-accent px-1.5 py-0.5 cursor-pointer"
+      >
+        &minus;
+      </button>
+    </div>
+
+    <div id="video-dock-frame-wrap" class="bg-black">
+      <video
+        id="bg-music-video"
+        src="music.mp4"
+        loop
+        playsinline
+        preload="auto"
+        controls
+        class="w-full aspect-video block bg-black"
+      ></video>
+      <p
+        id="video-missing-note"
+        class="hidden p-2.5 font-editorial-meta text-[10px] leading-relaxed ink-secondary bg-paper-primary"
+      >
+        Place <span class="ink-accent font-medium">music.mp4</span> in the same folder as <span class="font-medium">index.html</span> to play.
+      </p>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- ARCHIVAL PLATE LIGHTBOX MODAL                                         -->
+  <!-- ===================================================================== -->
+  <div
+    id="plate-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-8"
+    style="background-color: rgba(12, 11, 9, 0.92);"
+    onclick="if(event.target === this) closeLightbox()"
+  >
+    <div class="max-w-4xl w-full max-h-[90dvh] flex flex-col overflow-hidden border" style="background-color: var(--bg-primary); border-color: var(--rule-strong);">
+      <!-- Modal Top Bar -->
+      <div class="px-4 sm:px-5 py-3 flex items-center justify-between gap-3 hairline-b">
+        <p id="lightbox-title" class="font-editorial-meta text-xs font-medium ink-primary truncate">
+          Archival Plate
+        </p>
+        <button
+          type="button"
+          onclick="closeLightbox()"
+          aria-label="Close archival plate viewer"
+          class="font-editorial-meta text-xs uppercase tracking-[0.14em] ink-accent hover:underline cursor-pointer shrink-0 min-h-[36px] inline-flex items-center px-2"
+        >
+          Close
+        </button>
+      </div>
+
+      <!-- Full Uncropped Plate Container -->
+      <div class="p-4 sm:p-8 overflow-y-auto flex flex-col items-center justify-center bg-paper-secondary">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          referrerpolicy="no-referrer"
+          class="max-h-[58dvh] sm:max-h-[65dvh] w-auto max-w-full object-contain border"
+          style="border-color: var(--rule-color);"
+        />
+      </div>
+
+      <!-- Modal Caption Footer -->
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 hairline-t">
+        <p id="lightbox-caption" class="font-editorial-body text-sm sm:text-base leading-relaxed ink-secondary"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE SCRIPT                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Archival Plates Data (Full, Uncropped Historical Sources + Fallbacks)
+    const ARCHIVAL_PLATES = [
+      {
+        title: "Frontispiece — José Rizal, Madrid Studio Portrait (c. 1890)",
+        src: "https://upload.wikimedia.org/wikipedia/commons/c/c9/Jose_Rizal_full.jpg",
+        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5WFgQ-4lr5dkq67ADjH9aFg7PBF4BPXeDXOyHmlnXb6EfD6cKCDEpThJk&s=10",
+        caption: "Full-length studio portrait of José Rizal taken in Madrid, c. 1890, during the period he annotated Antonio de Morga’s Sucesos de las Islas Filipinas."
+      },
+      {
+        title: "Plate I — Antonio de Morga, Sucesos de las Islas Filipinas (Mexico, 1609)",
+        src: "https://upload.wikimedia.org/wikipedia/commons/2/28/Sucesos_de_las_Islas_Filipinas.jpg",
+        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5Ygl5sGYlwxxymRHSBzHbqKcWEpZXvYauuKMxpWuT4sWtL6I81a0w0KPx&s=10",
+        caption: "Title page of Antonio de Morga’s Sucesos de las Islas Filipinas (Mexico, 1609), republished with Rizal’s critical annotations in Paris in 1890."
+      },
+      {
+        title: "Plate II — Ferdinand Blumentritt, Versuch einer Ethnographie der Philippinen (Gotha, 1882)",
+        src: "https://api-2.salcedoauctions.com/assets/photos/64116.jpg",
+        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSG1S15obK6HCxboDsFQLUcOG5aZA5nvXkIROVf7ahXRRShun7tArbKD4Q7&s=10",
+        caption: "Ethnographic map of the Philippine archipelago compiled by Ferdinand Blumentritt in 1882, illustrating 19th-century European classifications of upland and lowland populations."
+      },
+      {
+        title: "Plate III — The Rizal Monument at Luneta, Manila (c. 1924)",
+        src: "https://www.researchgate.net/publication/374059797/figure/fig4/AS:11431281190256497@1695267503836/The-Rizal-Monument-at-the-Luneta-in-1924-Spectators-mount-themselves-on-the-Rizal.png",
+        fallback: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqeiMpcrjlBy3RaP11_y9CrC7634dUjLR_t0Zlj6LzDOfTC4sWiB8t1S4&s=10",
+        caption: "The Rizal Monument at Luneta, Manila, c. 1924—reflecting the state-sponsored canonization of José Rizal during the American colonial period (Mojares, 2006)."
+      }
+    ];
+
+    function handlePlateFallback(imgEl, fallbackUrl) {
+      if (!imgEl.dataset.fallbackApplied) {
+        imgEl.dataset.fallbackApplied = "true";
+        imgEl.src = fallbackUrl;
+      }
+    }
+
+    // 2. Theme-Matched 19th-Century Archival Sound Effects (Web Audio API)
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playArchivalSound(type) {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+
+        if (type === "page") {
+          const bufferSize = Math.floor(ctx.sampleRate * 0.085);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            const env = Math.sin((i / bufferSize) * Math.PI);
+            data[i] = (Math.random() * 2 - 1) * env * 0.14;
+          }
+
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(1150, now);
+          filter.frequency.exponentialRampToValueAtTime(520, now + 0.085);
+          filter.Q.value = 1.4;
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.2, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(now);
+          noise.stop(now + 0.09);
+        } else if (type === "latch") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(360, now);
+          osc.frequency.exponentialRampToValueAtTime(145, now + 0.045);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.12, now + 0.005);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } else if (type === "chime") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(528, now);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.09);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.075, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.13);
+        }
+      } catch (e) {
+        // Fail silently if audio context is blocked
+      }
+    }
+
+    // 3. Local Video & Background Music Controller (music.mp4 on Lower Left)
+    let isAudioPlaying = false;
+    let isVideoDockCollapsed = false;
+
+    function syncAudioIcons(playing) {
+      const onIcon = document.getElementById("icon-sound-on");
+      const offIcon = document.getElementById("icon-sound-off");
+      const btn = document.getElementById("audio-toggle");
+      if (!onIcon || !offIcon) return;
+
+      if (playing) {
+        offIcon.classList.add("hidden");
+        onIcon.classList.remove("hidden");
+        if (btn) btn.setAttribute("aria-pressed", "true");
+      } else {
+        onIcon.classList.add("hidden");
+        offIcon.classList.remove("hidden");
+        if (btn) btn.setAttribute("aria-pressed", "false");
+      }
+    }
+
+    function enableBackgroundAudio() {
+      const video = document.getElementById("bg-music-video");
+      if (!video) return;
+
+      video.muted = false;
+      video.volume = 0.4;
+
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            isAudioPlaying = true;
+            syncAudioIcons(true);
+          })
+          .catch(() => {
+            isAudioPlaying = false;
+            syncAudioIcons(false);
+          });
+      } else {
+        isAudioPlaying = true;
+        syncAudioIcons(true);
+      }
+    }
+
+    function disableBackgroundAudio() {
+      const video = document.getElementById("bg-music-video");
+      if (video) {
+        video.pause();
+      }
+      isAudioPlaying = false;
+      syncAudioIcons(false);
+    }
+
+    function toggleBackgroundAudio() {
+      playArchivalSound("latch");
+      if (isAudioPlaying) {
+        disableBackgroundAudio();
+      } else {
+        enableBackgroundAudio();
+      }
+    }
+
+    function toggleVideoDockCollapse() {
+      playArchivalSound("latch");
+      const wrap = document.getElementById("video-dock-frame-wrap");
+      const btn = document.getElementById("video-dock-collapse");
+      if (!wrap || !btn) return;
+
+      isVideoDockCollapsed = !isVideoDockCollapsed;
+      wrap.classList.toggle("hidden", isVideoDockCollapsed);
+      btn.setAttribute("aria-expanded", isVideoDockCollapsed ? "false" : "true");
+      btn.innerHTML = isVideoDockCollapsed ? "+" : "&minus;";
+    }
+
+    // Keep top masthead speaker button synchronized with lower-left <video> controls
+    (function bindVideoEvents() {
+      const video = document.getElementById("bg-music-video");
+      const missingNote = document.getElementById("video-missing-note");
+      if (!video) return;
+
+      video.addEventListener("play", () => {
+        isAudioPlaying = !video.muted;
+        syncAudioIcons(isAudioPlaying);
+      });
+
+      video.addEventListener("pause", () => {
+        isAudioPlaying = false;
+        syncAudioIcons(false);
+      });
+
+      video.addEventListener("volumechange", () => {
+        const active = !video.paused && !video.muted && video.volume > 0;
+        isAudioPlaying = active;
+        syncAudioIcons(active);
+      });
+
+      video.addEventListener("error", () => {
+        if (missingNote) {
+          video.classList.add("hidden");
+          missingNote.classList.remove("hidden");
+        }
+      });
+    })();
+
+    // 4. Sync Fixed Masthead Spacer Height
+    function syncMastheadHeight() {
+      const masthead = document.getElementById("site-masthead");
+      const spacer = document.getElementById("masthead-spacer");
+      if (masthead && spacer) {
+        spacer.style.height = masthead.offsetHeight + "px";
+      }
+    }
+
+    window.addEventListener("resize", syncMastheadHeight);
+    window.addEventListener("load", syncMastheadHeight);
+    if ("ResizeObserver" in window) {
+      const mastheadEl = document.getElementById("site-masthead");
+      if (mastheadEl) {
+        new ResizeObserver(syncMastheadHeight).observe(mastheadEl);
+      }
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncMastheadHeight);
+    }
+    syncMastheadHeight();
+
+    // 5. Pre-Entrance Text Sequence & Smooth Dismissal
+    let preludeDismissed = false;
+    const preludeStepTimers = [];
+
+    function dismissPrelude() {
+      if (preludeDismissed) return;
+      preludeDismissed = true;
+
+      playArchivalSound("page");
+      enableBackgroundAudio();
+
+      while (preludeStepTimers.length > 0) {
+        clearTimeout(preludeStepTimers.pop());
+      }
+
+      const curtain = document.getElementById("editorial-prelude");
+      if (curtain) {
+        curtain.classList.add("is-dismissed");
+      }
+
+      document.body.classList.remove("overflow-hidden");
+      syncMastheadHeight();
+
+      setTimeout(() => {
+        if (curtain && curtain.classList.contains("is-dismissed")) {
+          curtain.setAttribute("aria-hidden", "true");
+        }
+      }, 620);
+    }
+
+    (function runPreludeSequence() {
+      const steps = [
+        { id: "prelude-line-1", delay: 200 },
+        { id: "prelude-line-2", delay: 850 },
+        { id: "prelude-line-3", delay: 1500 },
+        { id: "prelude-continue-wrap", delay: 2100 }
+      ];
+
+      steps.forEach(({ id, delay }) => {
+        const timer = setTimeout(() => {
+          const el = document.getElementById(id);
+          if (el && !preludeDismissed) {
+            el.classList.add("is-shown");
+          }
+        }, delay);
+        preludeStepTimers.push(timer);
+      });
+    })();
+
+    // 6. Theme Toggle: Paper (Light) vs. Nocturne (Dark)
+    function syncThemeIcons(theme) {
+      const moonIcon = document.getElementById("icon-moon");
+      const sunIcon = document.getElementById("icon-sun");
+      if (!moonIcon || !sunIcon) return;
+
+      if (theme === "nocturne") {
+        moonIcon.classList.add("hidden");
+        sunIcon.classList.remove("hidden");
+      } else {
+        sunIcon.classList.add("hidden");
+        moonIcon.classList.remove("hidden");
+      }
+    }
+
+    function toggleTheme() {
+      playArchivalSound("latch");
+      const root = document.documentElement;
+      const current = root.getAttribute("data-theme") || "paper";
+      const next = current === "paper" ? "nocturne" : "paper";
+      root.setAttribute("data-theme", next);
+      syncThemeIcons(next);
+
+      try {
+        localStorage.setItem("rizal-monograph-theme", next);
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    (function initTheme() {
+      let initialTheme = "paper";
+      try {
+        const saved = localStorage.getItem("rizal-monograph-theme");
+        if (saved === "nocturne" || saved === "paper") {
+          initialTheme = saved;
+        }
+      } catch (e) {
+        // Default to paper
+      }
+      document.documentElement.setAttribute("data-theme", initialTheme);
+      syncThemeIcons(initialTheme);
+    })();
+
+    // 7. Scroll-Spy for Section Links
+    (function initSectionScrollSpy() {
+      const sectionIds = ["rethinking-history", "racial-hierarchy", "social-sciences"];
+      const navLinks = Array.from(document.querySelectorAll(".section-nav-link"));
+
+      function setActiveSection(id) {
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute("data-section-link") === id;
+          link.classList.toggle("is-active", isMatch);
+          if (isMatch) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActiveSection(entry.target.id);
+              }
+            });
+          },
+          {
+            rootMargin: "-25% 0px -55% 0px",
+            threshold: 0.05
+          }
+        );
+
+        sectionIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) observer.observe(el);
+        });
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          playArchivalSound("page");
+          const targetId = link.getAttribute("data-section-link");
+          if (targetId) setActiveSection(targetId);
+        });
+      });
+    })();
+
+    // 8. Bibliography Source Note Toggle
+    function toggleSourceNote(noteId, btn) {
+      playArchivalSound("chime");
+      const note = document.getElementById(noteId);
+      if (!note) return;
+
+      const isHidden = note.classList.contains("hidden");
+      note.classList.toggle("hidden", !isHidden);
+      if (isHidden) {
+        note.classList.add("editorial-fade");
+      }
+      btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+      btn.textContent = isHidden ? "Source note −" : "Source note +";
+    }
+
+    // 9. Lightbox Modal Controls
+    function openLightbox(plateIndex) {
+      playArchivalSound("chime");
+      const modal = document.getElementById("plate-lightbox");
+      const titleEl = document.getElementById("lightbox-title");
+      const imgEl = document.getElementById("lightbox-img");
+      const captionEl = document.getElementById("lightbox-caption");
+      const plate = ARCHIVAL_PLATES[plateIndex];
+
+      if (!modal || !plate) return;
+
+      titleEl.textContent = plate.title;
+      captionEl.textContent = plate.caption;
+      delete imgEl.dataset.fallbackApplied;
+      imgEl.onerror = function () {
+        handlePlateFallback(imgEl, plate.fallback);
+      };
+      imgEl.src = plate.src;
+      imgEl.alt = plate.title;
+
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      playArchivalSound("latch");
+      const modal = document.getElementById("plate-lightbox");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    document.addEventListener("keydown", function (event) {
+      const curtain = document.getElementById("editorial-prelude");
+      const isPreludeOpen = curtain && !curtain.classList.contains("is-dismissed");
+
+      if (isPreludeOpen && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        dismissPrelude();
+        return;
+      }
+
+      if (event.key === "Escape") {
+        if (isPreludeOpen) {
+          dismissPrelude();
+        } else {
+          const modal = document.getElementById("plate-lightbox");
+          if (modal && !modal.classList.contains("hidden")) {
+            closeLightbox();
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
